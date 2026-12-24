@@ -1,0 +1,11 @@
+{
+  "name": "sitoanorma-eleventy-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "eleventy --serve", "build": "eleventy" },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@sitoanorma/cookie-banner": "^0.21.0",
+    "@sitoanorma/eleventy": "file:../sitoanorma-eleventy-0.1.0.tgz"
+  }
+}

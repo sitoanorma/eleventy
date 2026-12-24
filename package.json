@@ -1,0 +1,71 @@
+{
+  "name": "@sitoanorma/eleventy",
+  "version": "0.1.0",
+  "description": "Plugin Eleventy per il banner dei cookie di SitoANorma: inserisce il banner, blocca in build script ed embed di terze parti, shortcode pronti, Consent Mode v2.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "sitoanorma",
+    "eleventy",
+    "eleventy-plugin",
+    "11ty",
+    "cookie",
+    "cookie-banner",
+    "consent",
+    "consent-mode",
+    "gdpr",
+    "garante-privacy",
+    "data-legal"
+  ],
+  "homepage": "https://sitoanorma.it",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sitoanorma/eleventy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sitoanorma/eleventy/issues"
+  },
+  "author": "Magazzini UFO",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test \"test/*.test.*\"",
+    "test": "npm run typecheck && npm run build && npm run test:unit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@sitoanorma/embed": ">=0.14.0 <1"
+  },
+  "peerDependencies": {
+    "@sitoanorma/cookie-banner": ">=0.21.0 <1",
+    "@11ty/eleventy": ">=3.0.0 <4"
+  },
+  "devDependencies": {
+    "@sitoanorma/cookie-banner": "^0.21.0",
+    "typescript": "6.0.3",
+    "@types/node": "^24.0.0",
+    "@11ty/eleventy": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

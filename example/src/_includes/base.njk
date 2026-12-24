@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="icon" href="data:,">
+  <title>{{ title }}</title>
+  {% saScript "analytics", "http://127.0.0.1:4599/analytics.js", "statistiche" %}
+</head>
+<body>
+  <nav><a id="home" href="/">Home</a> <a id="altra" href="/altra/">Altra pagina</a></nav>
+  <main>
+    <h1>{{ title }}</h1>
+    <p id="stato">Statistiche non attive</p>
+    {{ content | safe }}
+  </main>
+  {% saInline "analytics", "statistiche" %}window.__inline = 1; document.getElementById('stato').textContent = 'Statistiche attive';{% endsaInline %}
+  <footer>{% saCompany azienda, { as: "address" } %} {% saPreferences %}</footer>
+</body>
+</html>
